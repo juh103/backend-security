@@ -44,6 +44,7 @@ public class ReportRepository {
   }
 
   public String dimension(Map<String, Object> row) {
-    return json.object(row.get("options").toString()).get("dimension").toString();
+    var key = json.object(row.get("options").toString()).get("dimension");
+    return key instanceof String value ? value : "department";
   }
 }

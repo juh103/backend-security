@@ -15,7 +15,7 @@ public class AggregateQuery {
   public List<Map<String, Object>> execute(UUID organizationId, String dimension) {
     String statement =
         "SELECT "
-            + dimension
+            + ("status".equals(dimension) ? "status" : "department")
             + " AS label, SUM(total) AS amount FROM invoice WHERE organization_id=? GROUP BY 1"
             + " ORDER BY 1";
     return jdbc.queryForList(statement, organizationId);
