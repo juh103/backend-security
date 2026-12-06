@@ -79,3 +79,7 @@ docker compose --profile full up --build -d
 - 정상 구매 승인 정책 단위 테스트
 
 문서: [API 계약](docs/API.md), [구조와 업무 규칙](docs/ARCHITECTURE.md), [과제 안내](docs/ASSIGNMENT.md), [일반 요청 예시](requests/demo.http).
+
+## 보안 검토 결과와 회귀 테스트
+
+[검토 보고서](docs/SECURITY-REVIEW.md)에 다섯 항목의 CWE, CVSS, 원인, 수정 및 테스트를 기록했습니다. 프로젝트 루트에서 `./mvnw verify`로 구매 승인 정책과 보안 회귀 테스트 9개를 실행할 수 있습니다. 단위 테스트에는 DB가 필요하지 않습니다.
