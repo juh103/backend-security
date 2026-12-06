@@ -46,6 +46,16 @@
 
 기본 벡터는 `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`이다. 공개 제출과 자동 처리, 제한 없는 표현식 평가기의 기능을 근거로 앱 프로세스 권한에서 가능한 영향을 추정했다. 호스트 장악이나 실제 코드 실행을 확인했다는 의미는 아니다.
 
+## GitHub 등록 내역
+
+| 식별자 | 이슈 | 수정 PR |
+|---|---|---|
+| PFV-2026-001 | [#1](https://github.com/juh103/backend-security/issues/1) | [#2](https://github.com/juh103/backend-security/pull/2) |
+| PFV-2026-002 | [#3](https://github.com/juh103/backend-security/issues/3) | [#4](https://github.com/juh103/backend-security/pull/4) |
+| PFV-2026-003 | [#5](https://github.com/juh103/backend-security/issues/5) | [#6](https://github.com/juh103/backend-security/pull/6) |
+| PFV-2026-004 | [#7](https://github.com/juh103/backend-security/issues/7) | [#8](https://github.com/juh103/backend-security/pull/8) |
+| PFV-2026-005 | [#9](https://github.com/juh103/backend-security/issues/9) | [#10](https://github.com/juh103/backend-security/pull/10) |
+
 ## 검증 및 제출 기록
 
 - 프로젝트 루트에서 `./mvnw verify`를 실행했다. 기존 승인 정책 4개와 보안 회귀 5개, 총 9개가 성공했다. 실패·오류·건너뜀은 각 0개다.
