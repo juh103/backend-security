@@ -19,6 +19,14 @@ public final class CsvWriter {
   }
 
   private static String cell(Object value) {
-    return "\"" + String.valueOf(value == null ? "" : value).replace("\"", "\"\"") + "\"";
+    String text = value == null ? "" : value.toString();
+    if (value instanceof CharSequence) {
+      String leading = text.stripLeading();
+      if (text.startsWith("\t") || text.startsWith("\r") || text.startsWith("\n")
+          || (!leading.isEmpty() && "=+-@＝＋－＠".indexOf(leading.charAt(0)) >= 0)) {
+        text = "'" + text;
+      }
+    }
+    return "\"" + text.replace("\"", "\"\"") + "\"";
   }
 }
