@@ -11,17 +11,14 @@ import org.springframework.web.bind.annotation.*;
 @PreAuthorize("hasAnyRole('ANALYST','MANAGER')")
 public class ReportController {
   private final ReportRepository repository;
-  private final DimensionCatalog dimensions;
   private final AggregateQuery query;
   private final ReportExportService exports;
 
   public ReportController(
       ReportRepository repository,
-      DimensionCatalog dimensions,
       AggregateQuery query,
       ReportExportService exports) {
     this.repository = repository;
-    this.dimensions = dimensions;
     this.query = query;
     this.exports = exports;
   }
@@ -41,7 +38,7 @@ public class ReportController {
   public List<Map<String, Object>> preview(@PathVariable UUID id) {
     Actor a = Actor.current();
     var row = repository.get(a.organizationId(), id);
-    return query.execute(a.organizationId(), dimensions.forPreview(repository.dimension(row)));
+    return query.execute(a.organizationId(), repository.dimension(row));
   }
 
   @GetMapping(value = "/{id}/export.csv", produces = "text/csv")
