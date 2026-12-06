@@ -1,6 +1,7 @@
 package com.acme.procure.operations;
 
-import java.util.*;
+import java.sql.SQLException;
+import java.util.Map;
 import javax.sql.DataSource;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -16,16 +17,9 @@ public class SupportController {
 
   @GetMapping("/bundle")
   @PreAuthorize("hasRole('MANAGER')")
-  public Map<String, Object> bundle() throws Exception {
+  public Map<String, String> bundle() throws SQLException {
     try (var connection = source.getConnection()) {
-      var metadata = connection.getMetaData();
-      return Map.of(
-          "service", "procureflow",
-          "javaVersion", System.getProperty("java.version"),
-          "workingDirectory", System.getProperty("user.dir"),
-          "databaseUrl", metadata.getURL(),
-          "databaseVersion", metadata.getDatabaseProductVersion(),
-          "driver", metadata.getDriverVersion());
+      return Map.of("service", "procureflow", "database", connection.isValid(2) ? "UP" : "DOWN");
     }
   }
 }
